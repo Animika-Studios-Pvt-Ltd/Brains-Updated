@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { X, Clock, Plus, Trash2, Save, Video, ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "../../ui/button";
+import TimeSelectField from "../../ui/TimeSelectField";
 import Swal from "sweetalert2";
 
 const AvailabilityModal = ({ isOpen, onClose, doctorId, currentAvailability, onSuccess, saveUrl, doctorName, showVipFields = true }) => {
@@ -692,10 +693,11 @@ function parseVipTimings(vipTimings) {
               <label className="text-xs font-body uppercase tracking-wide text-slate-400 mb-1 block font-normal">
                 VIP Start Time
               </label>
-              <input
-                type="time"
+              <TimeSelectField
                 value={vipStart}
-                onChange={(e) => updateVipRange(e.target.value, vipEnd)}
+                onChange={(time) => updateVipRange(time, vipEnd)}
+                ariaLabel="VIP Start Time"
+                placeholder="Select time"
                 className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
               />
             </div>
@@ -703,10 +705,11 @@ function parseVipTimings(vipTimings) {
               <label className="text-xs font-body uppercase tracking-wide text-slate-400 mb-1 block font-normal">
                 VIP End Time
               </label>
-              <input
-                type="time"
+              <TimeSelectField
                 value={vipEnd}
-                onChange={(e) => updateVipRange(vipStart, e.target.value)}
+                onChange={(time) => updateVipRange(vipStart, time)}
+                ariaLabel="VIP End Time"
+                placeholder="Select time"
                 className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
               />
             </div>
@@ -956,24 +959,24 @@ function parseVipTimings(vipTimings) {
                               <label className="text-xs font-body uppercase tracking-wide text-slate-400 mb-1 block font-normal">
                                 Start Time
                               </label>
-                              <input
-                                type="time"
+                              <TimeSelectField
                                 value={range.start}
-                                onChange={(e) => updateTimeRange(index, "start", e.target.value)}
-                                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                onChange={(time) => updateTimeRange(index, "start", time)}
+                                ariaLabel="Start Time"
                                 required
+                                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
                               />
                             </div>
                             <div>
                               <label className="text-xs font-body uppercase tracking-wide text-slate-400 mb-1 block font-normal">
                                 End Time
                               </label>
-                              <input
-                                type="time"
+                              <TimeSelectField
                                 value={range.end}
-                                onChange={(e) => updateTimeRange(index, "end", e.target.value)}
-                                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                onChange={(time) => updateTimeRange(index, "end", time)}
+                                ariaLabel="End Time"
                                 required
+                                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
                               />
                             </div>
                           </div>
@@ -1095,24 +1098,24 @@ function parseVipTimings(vipTimings) {
                                       <label className="text-xs font-body uppercase tracking-wide text-slate-400 mb-1 block font-normal">
                                         Start Time
                                       </label>
-                                      <input
-                                        type="time"
+                                      <TimeSelectField
                                         value={range.start}
-                                        onChange={(e) => updateCustomTimeRange(day.value, originalIndex, "start", e.target.value)}
-                                        className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                        onChange={(time) => updateCustomTimeRange(day.value, originalIndex, "start", time)}
+                                        ariaLabel="Start Time"
                                         required
+                                        className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
                                       />
                                     </div>
                                     <div>
                                       <label className="text-xs font-body uppercase tracking-wide text-slate-400 mb-1 block font-normal">
                                         End Time
                                       </label>
-                                      <input
-                                        type="time"
+                                      <TimeSelectField
                                         value={range.end}
-                                        onChange={(e) => updateCustomTimeRange(day.value, originalIndex, "end", e.target.value)}
-                                        className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                        onChange={(time) => updateCustomTimeRange(day.value, originalIndex, "end", time)}
+                                        ariaLabel="End Time"
                                         required
+                                        className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
                                       />
                                     </div>
                                   </div>
@@ -1352,27 +1355,27 @@ function parseVipTimings(vipTimings) {
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div>
                   <label className="text-xxs font-medium text-slate-600 block mb-1">Start Time</label>
-                  <input
-                    type="time"
+                  <TimeSelectField
                     value={onlinePickerModal.startTime}
-                    onChange={(e) => {
-                      const nextState = { ...onlinePickerModal, startTime: e.target.value };
+                    onChange={(time) => {
+                      const nextState = { ...onlinePickerModal, startTime: time };
                       setOnlinePickerModal(nextState);
                       updateScheduleFromPicker(nextState);
                     }}
+                    ariaLabel="Online start time"
                     className="w-full text-xs font-body p-2 rounded-xl border border-purple-200 bg-white text-slate-800 outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
                   />
                 </div>
                 <div>
                   <label className="text-xxs font-medium text-slate-600 block mb-1">End Time</label>
-                  <input
-                    type="time"
+                  <TimeSelectField
                     value={onlinePickerModal.endTime}
-                    onChange={(e) => {
-                      const nextState = { ...onlinePickerModal, endTime: e.target.value };
+                    onChange={(time) => {
+                      const nextState = { ...onlinePickerModal, endTime: time };
                       setOnlinePickerModal(nextState);
                       updateScheduleFromPicker(nextState);
                     }}
+                    ariaLabel="Online end time"
                     className="w-full text-xs font-body p-2 rounded-xl border border-purple-200 bg-white text-slate-800 outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
                   />
                 </div>

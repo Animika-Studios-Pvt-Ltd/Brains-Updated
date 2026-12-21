@@ -508,6 +508,10 @@
 /* --------------------------------------------------------------------------
    4. DOCTOR PROFILE POPUPS / MODALS - ULTRA-CLEAN CLINICAL UI
    -------------------------------------------------------------------------- */
+.doctor-modals-wrapper .modal[id^="myModal-"] {
+  display: none !important;
+}
+
 .doctor-modals-wrapper .modal-dialog {
   max-width: 1080px;
   width: 92%;

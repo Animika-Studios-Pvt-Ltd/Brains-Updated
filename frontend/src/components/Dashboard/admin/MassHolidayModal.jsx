@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
+import TimeSelectField from "@/components/ui/TimeSelectField";
 
 export default function MassHolidayModal({ open, onClose, defaultDoctorIds = [], userRole = 'guest' }) {
     const [viewMode, setViewMode] = useState("list"); // 'list' | 'form'
@@ -232,6 +233,17 @@ export default function MassHolidayModal({ open, onClose, defaultDoctorIds = [],
         const hours = pad(d.getHours());
         const minutes = pad(d.getMinutes());
         return `${year}-${month}-${day}T${hours}:${minutes}`;
+    };
+
+    const splitDateTime = (value) => {
+        if (!value) return { date: "", time: "" };
+        const [datePart, timePart = ""] = String(value).split("T");
+        return { date: datePart || "", time: timePart.slice(0, 5) };
+    };
+
+    const joinDateTime = (datePart, timePart) => {
+        if (!datePart) return "";
+        return `${datePart}T${timePart || "00:00"}`;
     };
 
 
@@ -599,12 +611,20 @@ export default function MassHolidayModal({ open, onClose, defaultDoctorIds = [],
                                     <label className="text-xs font-body uppercase tracking-wider text-slate-500 mb-2.5 block font-normal flex items-center gap-2">
                                         <Calendar className="w-4 h-4 text-slate-400" /> Start Date & Time
                                     </label>
-                                    <input
-                                        type="datetime-local"
-                                        value={editStartIso}
-                                        onChange={(e) => setEditStartIso(e.target.value)}
-                                        className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
-                                    />
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <input
+                                            type="date"
+                                            value={splitDateTime(editStartIso).date}
+                                            onChange={(e) => setEditStartIso(joinDateTime(e.target.value, splitDateTime(editStartIso).time || "00:00"))}
+                                            className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                        />
+                                        <TimeSelectField
+                                            value={splitDateTime(editStartIso).time}
+                                            onChange={(time) => setEditStartIso(joinDateTime(splitDateTime(editStartIso).date, time))}
+                                            ariaLabel="Edit start time"
+                                            className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                        />
+                                    </div>
                                 </div>
 
                                 {/* End DateTime Card */}
@@ -612,12 +632,20 @@ export default function MassHolidayModal({ open, onClose, defaultDoctorIds = [],
                                     <label className="text-xs font-body uppercase tracking-wider text-slate-500 mb-2.5 block font-normal flex items-center gap-2">
                                         <Clock className="w-4 h-4 text-slate-400" /> End Date & Time
                                     </label>
-                                    <input
-                                        type="datetime-local"
-                                        value={editEndIso}
-                                        onChange={(e) => setEditEndIso(e.target.value)}
-                                        className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
-                                    />
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <input
+                                            type="date"
+                                            value={splitDateTime(editEndIso).date}
+                                            onChange={(e) => setEditEndIso(joinDateTime(e.target.value, splitDateTime(editEndIso).time || "00:00"))}
+                                            className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                        />
+                                        <TimeSelectField
+                                            value={splitDateTime(editEndIso).time}
+                                            onChange={(time) => setEditEndIso(joinDateTime(splitDateTime(editEndIso).date, time))}
+                                            ariaLabel="Edit end time"
+                                            className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                        />
+                                    </div>
                                 </div>
 
                                 {/* Edit Duration Preview */}
@@ -733,23 +761,39 @@ export default function MassHolidayModal({ open, onClose, defaultDoctorIds = [],
                                             <label className="text-xs font-body uppercase tracking-wider text-slate-500 mb-2.5 block font-normal flex items-center gap-2">
                                                 <Calendar className="w-4 h-4 text-slate-400" /> Start Date & Time
                                             </label>
-                                            <input
-                                                type="datetime-local"
-                                                value={startDateTime}
-                                                onChange={(e) => setStartDateTime(e.target.value)}
-                                                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
-                                            />
+                                            <div className="grid grid-cols-1 gap-3">
+                                                <input
+                                                    type="date"
+                                                    value={splitDateTime(startDateTime).date}
+                                                    onChange={(e) => setStartDateTime(joinDateTime(e.target.value, splitDateTime(startDateTime).time || "00:00"))}
+                                                    className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                                />
+                                                <TimeSelectField
+                                                    value={splitDateTime(startDateTime).time}
+                                                    onChange={(time) => setStartDateTime(joinDateTime(splitDateTime(startDateTime).date || date, time))}
+                                                    ariaLabel="Holiday start time"
+                                                    className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                                />
+                                            </div>
                                         </div>
                                         <div className="bg-slate-50/50 p-4 rounded-2xl border border-slate-100">
                                             <label className="text-xs font-body uppercase tracking-wider text-slate-500 mb-2.5 block font-normal flex items-center gap-2">
                                                 <Clock className="w-4 h-4 text-slate-400" /> End Date & Time
                                             </label>
-                                            <input
-                                                type="datetime-local"
-                                                value={endDateTime}
-                                                onChange={(e) => setEndDateTime(e.target.value)}
-                                                className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
-                                            />
+                                            <div className="grid grid-cols-1 gap-3">
+                                                <input
+                                                    type="date"
+                                                    value={splitDateTime(endDateTime).date}
+                                                    onChange={(e) => setEndDateTime(joinDateTime(e.target.value, splitDateTime(endDateTime).time || "00:00"))}
+                                                    className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                                />
+                                                <TimeSelectField
+                                                    value={splitDateTime(endDateTime).time}
+                                                    onChange={(time) => setEndDateTime(joinDateTime(splitDateTime(endDateTime).date || date, time))}
+                                                    ariaLabel="Holiday end time"
+                                                    className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
+                                                />
+                                            </div>
                                         </div>
                                     </div>
                                 )}

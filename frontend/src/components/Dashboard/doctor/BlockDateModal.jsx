@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
+import TimeSelectField from "@/components/ui/TimeSelectField";
 
 export default function BlockDateModal({
   isOpen,
@@ -605,12 +606,12 @@ export default function BlockDateModal({
                     onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
                     className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
                   />
-                  <input
-                    type="time"
+                  <TimeSelectField
                     required
                     min={formData.startDate === localToday ? currentTime : undefined}
                     value={formData.startTime}
-                    onChange={(e) => setFormData({ ...formData, startTime: e.target.value })}
+                    onChange={(time) => setFormData({ ...formData, startTime: time })}
+                    ariaLabel="Block start time"
                     className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
                   />
                 </div>
@@ -630,11 +631,11 @@ export default function BlockDateModal({
                     onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
                     className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
                   />
-                  <input
-                    type="time"
+                  <TimeSelectField
                     required
                     value={formData.endTime}
-                    onChange={(e) => setFormData({ ...formData, endTime: e.target.value })}
+                    onChange={(time) => setFormData({ ...formData, endTime: time })}
+                    ariaLabel="Block end time"
                     className="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#134e97]/20 focus:border-[#134e97] outline-none text-xs font-body text-slate-800 font-normal"
                   />
                 </div>

@@ -1155,7 +1155,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 150);
     }
 
-    if (modalId) {
+    // Doctors.html now uses one shared profile modal. Opening the legacy
+    // myModal-* popups here stacked a second dialog on top of that profile.
+    const usesSharedProfileModal = !!document.getElementById("doctorProfileModal");
+    if (modalId && !usesSharedProfileModal) {
       const modalEl = document.getElementById(modalId);
       if (modalEl && typeof bootstrap !== "undefined" && bootstrap.Modal) {
         setTimeout(() => {

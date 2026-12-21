@@ -9,6 +9,7 @@ import { Input } from "../ui/input";
 import { Checkbox } from "../ui/checkbox";
 import { Button } from "../ui/button";
 import { Textarea } from "../ui/textarea";
+import TimeSelectField from "../ui/TimeSelectField";
 
 const DoctorOnboardingForm = () => {
   const [currentStep, setCurrentStep] = useState(1);
@@ -250,29 +251,31 @@ const DoctorOnboardingForm = () => {
                   <div key={index} className="flex items-center gap-4 p-4 border rounded-lg">
                     <div className="flex-1">
                       <Label className="text-sm">Session {index + 1} - Start time</Label>
-                      <Input
-                        type="time"
+                      <TimeSelectField
                         value={range.start}
-                        onChange={(e) => {
+                        onChange={(time) => {
                           const arr = [...formData.dailyTimeRanges];
-                          arr[index].start = e.target.value;
+                          arr[index] = { ...arr[index], start: time };
                           setFormData((prev) => ({ ...prev, dailyTimeRanges: arr }));
                         }}
                         required
+                        ariaLabel={`Session ${index + 1} start time`}
+                        className="w-full px-3 py-2 border border-slate-200 rounded-md outline-none text-sm"
                       />
                     </div>
 
                     <div className="flex-1">
                       <Label className="text-sm">Session {index + 1} - End time</Label>
-                      <Input
-                        type="time"
+                      <TimeSelectField
                         value={range.end}
-                        onChange={(e) => {
+                        onChange={(time) => {
                           const arr = [...formData.dailyTimeRanges];
-                          arr[index].end = e.target.value;
+                          arr[index] = { ...arr[index], end: time };
                           setFormData((prev) => ({ ...prev, dailyTimeRanges: arr }));
                         }}
                         required
+                        ariaLabel={`Session ${index + 1} end time`}
+                        className="w-full px-3 py-2 border border-slate-200 rounded-md outline-none text-sm"
                       />
                     </div>
 

@@ -4073,16 +4073,6 @@
 
     // Attach listeners for View Profile modal
     document.addEventListener('DOMContentLoaded', function () {
-      const OLD_MODAL_MAP = {
-        'dr-nk-venkataramana': 'myModal-1',
-        'dr-harsha-kj': 'myModal-2',
-        'dr-joshy-ev': 'myModal-3',
-        'dr-pavithra-venkateswaran': 'myModal-4',
-        'dr-prahlada-nb': 'myModal-5',
-        'dr-pratap-kumar-pani': 'myModal-21',
-        'dr-aswani-baby': 'myModal-8'
-      };
-
       const profileButtons = document.querySelectorAll('.doctor-card-item .btn-clean-profile');
       profileButtons.forEach(btn => {
         btn.addEventListener('click', function () {
@@ -4099,7 +4089,7 @@
           const btn = event.relatedTarget;
           if (btn) {
             const card = btn.closest('.doctor-card-item');
-            if (card && !OLD_MODAL_MAP[card.id]) {
+            if (card) {
               populateDoctorModal(card.id);
             }
           }
@@ -4139,14 +4129,17 @@
       }
 
       // If page opened with hash (e.g., Doctors.html#dr-nk-venkataramana), open profile modal
-      if (window.location.hash) {
+      const openDoctorFromHash = () => {
+        if (!window.location.hash) return;
         const hashId = window.location.hash.substring(1);
         const targetDoc = DOCTOR_PROFILES.find(d => d.id === hashId);
         if (targetDoc && modalEl && typeof bootstrap !== 'undefined') {
           populateDoctorModal(hashId);
           bootstrap.Modal.getOrCreateInstance(modalEl).show();
         }
-      }
+      };
+      openDoctorFromHash();
+      window.addEventListener('hashchange', openDoctorFromHash);
     });
 
   </script>

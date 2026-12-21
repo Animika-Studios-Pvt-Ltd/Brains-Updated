@@ -4,6 +4,7 @@ import Swal from "sweetalert2";
 import { X } from "lucide-react";
 import { getImageUrl } from "@/utils/imageUrl";
 import Footer from "@/components/HomePage/Footer";
+import TimeSelectField from "@/components/ui/TimeSelectField";
 
 const BACKEND = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
 
@@ -1495,11 +1496,11 @@ export default function AdminDoctorAppointmentsListPage() {
                 </label>
                 <label className="text-sm block">
                   Start time
-                  <input type="time" value={rescheduleModal.startTime} onChange={(e) => setRescheduleModal((s) => ({ ...s, startTime: e.target.value }))} className="w-full mt-1 p-2 border rounded-md" />
+                  <TimeSelectField value={rescheduleModal.startTime} onChange={(time) => setRescheduleModal((s) => ({ ...s, startTime: time }))} ariaLabel="Reschedule start time" className="w-full mt-1 p-2 border rounded-md" />
                 </label>
                 <label className="text-sm block">
                   End time
-                  <input type="time" value={rescheduleModal.endTime} onChange={(e) => setRescheduleModal((s) => ({ ...s, endTime: e.target.value }))} className="w-full mt-1 p-2 border rounded-md" />
+                  <TimeSelectField value={rescheduleModal.endTime} onChange={(time) => setRescheduleModal((s) => ({ ...s, endTime: time }))} ariaLabel="Reschedule end time" className="w-full mt-1 p-2 border rounded-md" />
                 </label>
                 {rescheduleModal.error && <div className="text-sm text-red-600">{rescheduleModal.error}</div>}
               </div>
