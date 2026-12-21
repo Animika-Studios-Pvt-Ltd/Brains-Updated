@@ -13,7 +13,6 @@ import ErrorIcon from "@mui/icons-material/Error";
 
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import EmailIcon from "@mui/icons-material/Email";
-import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
 import ChatOutlinedIcon from "@mui/icons-material/ChatOutlined";
 import ImageOutlinedIcon from "@mui/icons-material/ImageOutlined";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
@@ -45,15 +44,6 @@ const DEFAULT_SERVICES = [
     ok: true,
     icon: <EmailIcon style={{ fontSize: 20 }} />,
     bgClass: "bg-blue-50 text-blue-600 border-blue-100"
-  },
-  {
-    id: "storage",
-    name: "Document Storage (Plesk Server)",
-    subtitle: `Endpoint: ${BACKEND_BASE}/uploads`,
-    status: "Online",
-    ok: true,
-    icon: <FolderOutlinedIcon style={{ fontSize: 20 }} />,
-    bgClass: "bg-amber-50 text-amber-600 border-amber-100"
   },
   {
     id: "whatsapp",
@@ -92,6 +82,7 @@ export default function SystemApiTesterPage() {
   // Services Status
   const [servicesList, setServicesList] = useState(DEFAULT_SERVICES);
   const [servicesLoading, setServicesLoading] = useState(false);
+  const [cloudinaryUsage, setCloudinaryUsage] = useState(null);
 
   // Send Test Email Card State
   const [testEmailAddress, setTestEmailAddress] = useState("");
@@ -149,6 +140,9 @@ export default function SystemApiTesterPage() {
           return def;
         });
         setServicesList(merged);
+      }
+      if (data.cloudinaryUsage) {
+        setCloudinaryUsage(data.cloudinaryUsage);
       }
     } catch (err) {
       console.error("Failed to fetch live services status:", err);
@@ -353,6 +347,71 @@ export default function SystemApiTesterPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <h2 className="text-sm font-bold text-slate-900 tracking-tight flex items-center gap-2">
+              <ImageOutlinedIcon className="text-purple-600" fontSize="small" /> Cloudinary Usage
+            </h2>
+            {cloudinaryUsage?.plan && (
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-100">
+                {cloudinaryUsage.plan} plan
+              </span>
+            )}
+          </div>
+
+          {!cloudinaryUsage ? (
+            <p className="text-sm text-slate-500">Loading Cloudinary usage…</p>
+          ) : !cloudinaryUsage.ok ? (
+            <p className="text-sm text-rose-600">
+              {cloudinaryUsage.message || "Cloudinary usage is unavailable."}
+            </p>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Storage</p>
+                  <p className="mt-1 text-lg font-bold text-slate-900">{cloudinaryUsage.storage?.label || "0 B"}</p>
+                </div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Bandwidth</p>
+                  <p className="mt-1 text-lg font-bold text-slate-900">{cloudinaryUsage.bandwidth?.label || "0 B"}</p>
+                </div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Credits</p>
+                  <p className="mt-1 text-lg font-bold text-slate-900">
+                    {cloudinaryUsage.credits?.usage ?? 0}
+                    <span className="text-sm font-semibold text-slate-500"> / {cloudinaryUsage.credits?.limit ?? 0}</span>
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Resources</p>
+                  <p className="mt-1 text-lg font-bold text-slate-900">{cloudinaryUsage.resources ?? 0}</p>
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                  <span>Credit usage</span>
+                  <span>{Number(cloudinaryUsage.credits?.usedPercent || 0).toFixed(2)}%</span>
+                </div>
+                <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-purple-500"
+                    style={{ width: `${Math.min(100, Number(cloudinaryUsage.credits?.usedPercent || 0))}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-600">
+                <p>Transformations: <span className="font-semibold text-slate-900">{cloudinaryUsage.transformations ?? 0}</span></p>
+                <p>Objects: <span className="font-semibold text-slate-900">{cloudinaryUsage.objects ?? 0}</span></p>
+                <p>Requests: <span className="font-semibold text-slate-900">{cloudinaryUsage.requests ?? 0}</span></p>
+                <p>Updated: <span className="font-semibold text-slate-900">{cloudinaryUsage.lastUpdated || "—"}</span></p>
+              </div>
+            </>
+          )}
         </section>
 
         {/* ========================================================================= */}

@@ -74,30 +74,31 @@ async function findAppointmentLeanAnywhere(id) {
   return null;
 }
 
-// 👇 NEW: upload setup (same upload dir as admin)
-const path = require("path");
-const fs = require("fs");
 const multer = require("multer");
+const cloudinary = require("../config/cloudinaryConfig");
+const { Readable } = require("stream");
 
-const UPLOAD_DIR = path.join(__dirname, "..", "uploads");
-if (!fs.existsSync(UPLOAD_DIR)) {
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-}
+const uploadToCloudinary = (buffer, folder, filename) => {
+  return new Promise((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder,
+        public_id: filename,
+        allowed_formats: ["jpg", "jpeg", "png", "webp"],
+        transformation: [{ width: 500, height: 500, crop: "limit" }],
+      },
+      (error, result) => {
+        if (error) return reject(error);
+        resolve(result);
+      }
+    );
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, UPLOAD_DIR),
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname);
-    const base = path
-      .basename(file.originalname, ext)
-      .replace(/\s+/g, "-")
-      .toLowerCase();
-    cb(null, `${Date.now()}-${base}${ext}`);
-  },
-});
+    Readable.from(buffer).pipe(uploadStream);
+  });
+};
 
 const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB
   fileFilter: (req, file, cb) => {
     if (!file.mimetype.startsWith("image/")) {
@@ -106,6 +107,24 @@ const upload = multer({
     cb(null, true);
   },
 });
+
+const uploadReceptionistImage = async (req, res, next) => {
+  if (!req.file) return next();
+
+  try {
+    const receptionistId = req.user?.id || Date.now();
+    const filename = `receptionist_${receptionistId}_${Date.now()}`;
+    const result = await uploadToCloudinary(
+      req.file.buffer,
+      "healthapp/receptionists/avatars",
+      filename
+    );
+    req.cloudinaryResult = result;
+    next();
+  } catch (error) {
+    next(error);
+  }
+};
 
 // Small helpers
 const toRFC3339 = (v) => {
@@ -320,6 +339,7 @@ router.put(
   authenticate,
   requireRole("receptionist", "admin", "superadmin", "super_admin"),
   upload.single("profileImage"),
+  uploadReceptionistImage,
   async (req, res) => {
     try {
       const userId = req.user?.id || req.user?.id;
@@ -346,9 +366,8 @@ router.put(
         updateData.phone = req.body.phone.trim();
       }
 
-      // Image
-      if (req.file) {
-        updateData.profileImage = `/uploads/${req.file.filename}`;
+      if (req.cloudinaryResult?.secure_url) {
+        updateData.profileImage = req.cloudinaryResult.secure_url;
       }
 
       // Explicitly block protected fields

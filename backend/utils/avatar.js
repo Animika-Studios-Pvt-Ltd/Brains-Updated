@@ -1,4 +1,21 @@
+const path = require('path');
+const fs = require('fs');
 const cloudinary = require('../config/cloudinaryConfig');
+
+const UPLOADS_ROOT = path.resolve(__dirname, '..', 'uploads');
+
+function resolveLocalUploadPath(imageUrl) {
+  if (typeof imageUrl !== 'string') return null;
+  const trimmed = imageUrl.trim();
+  if (!trimmed.startsWith('/uploads/')) return null;
+
+  const relative = trimmed.replace(/^\/+/, '');
+  const localPath = path.resolve(__dirname, '..', relative);
+  const root = UPLOADS_ROOT.toLowerCase();
+  if (!localPath.toLowerCase().startsWith(root)) return null;
+  if (!fs.existsSync(localPath)) return null;
+  return localPath;
+}
 
 function generateInitialsAvatar(name) {
   if (!name || typeof name !== 'string' || name.trim() === '') {
@@ -32,6 +49,19 @@ function getBestProfileImage({ current, google, name }) {
  */
 async function ensureCloudinaryAvatar(imageUrl, name, folder = 'healthapp/avatars') {
   let targetUrl = imageUrl;
+  const localUploadPath = resolveLocalUploadPath(targetUrl);
+
+  if (localUploadPath) {
+    try {
+      const result = await cloudinary.uploader.upload(localUploadPath, {
+        folder,
+        resource_type: 'image',
+      });
+      return result.secure_url;
+    } catch (error) {
+      console.error(`[Cloudinary Avatar] Local upload failed for ${targetUrl}:`, error.message);
+    }
+  }
   
   if (
     !targetUrl || 

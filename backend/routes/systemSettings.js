@@ -2,6 +2,73 @@ const express = require('express');
 const router = express.Router();
 const SystemSetting = require('../modal/SystemSetting');
 const { authenticate, requireRole } = require('../middleware/authMiddleware');
+const cloudinary = require('../config/cloudinaryConfig');
+
+function formatBytes(bytes) {
+  const value = Number(bytes) || 0;
+  if (value < 1024) return `${value} B`;
+  const units = ['KB', 'MB', 'GB', 'TB'];
+  let size = value / 1024;
+  let unitIndex = 0;
+  while (size >= 1024 && unitIndex < units.length - 1) {
+    size /= 1024;
+    unitIndex += 1;
+  }
+  return `${size.toFixed(size >= 10 ? 1 : 2)} ${units[unitIndex]}`;
+}
+
+async function getCloudinaryUsage() {
+  const cloudName = (process.env.CLOUDINARY_CLOUD_NAME || '').trim();
+  const apiKey = (process.env.CLOUDINARY_API_KEY || '').trim();
+  const apiSecret = (process.env.CLOUDINARY_API_SECRET || '').trim();
+
+  if (!cloudName || !apiKey || !apiSecret) {
+    return {
+      ok: false,
+      configured: false,
+      message: 'Cloudinary is not configured',
+    };
+  }
+
+  try {
+    const usage = await cloudinary.api.usage();
+    const credits = usage.credits || {};
+    const storageBytes = Number(usage.storage?.usage) || 0;
+    const bandwidthBytes = Number(usage.bandwidth?.usage) || 0;
+
+    return {
+      ok: true,
+      configured: true,
+      plan: usage.plan || 'Unknown',
+      lastUpdated: usage.last_updated || null,
+      credits: {
+        usage: Number(credits.usage) || 0,
+        limit: Number(credits.limit) || 0,
+        usedPercent: Number(credits.used_percent) || 0,
+      },
+      storage: {
+        bytes: storageBytes,
+        label: formatBytes(storageBytes),
+      },
+      bandwidth: {
+        bytes: bandwidthBytes,
+        label: formatBytes(bandwidthBytes),
+      },
+      transformations: Number(usage.transformations?.usage) || 0,
+      objects: Number(usage.objects?.usage) || 0,
+      resources: Number(usage.resources) || 0,
+      derivedResources: Number(usage.derived_resources) || 0,
+      requests: Number(usage.requests) || 0,
+    };
+  } catch (error) {
+    console.error('Cloudinary usage fetch failed:', error.message);
+    return {
+      ok: false,
+      configured: true,
+      message: error.message || 'Failed to fetch Cloudinary usage',
+    };
+  }
+}
 
 // Get online booking live status (public endpoint)
 router.get('/online-booking', async (req, res) => {
@@ -69,6 +136,10 @@ router.get('/services-status', async (req, res) => {
 
     const cloudName = (process.env.CLOUDINARY_CLOUD_NAME || '').trim();
     const cloudConfigured = !!cloudName;
+    const cloudinaryUsage = await getCloudinaryUsage();
+    const cloudinarySubtitle = cloudinaryUsage.ok
+      ? `Cloud Name: ${cloudName} · Storage: ${cloudinaryUsage.storage.label} · Credits: ${cloudinaryUsage.credits.usage}/${cloudinaryUsage.credits.limit}`
+      : `Cloud Name: ${cloudName || 'Not set'}`;
 
     const smtpUser = (process.env.SMTP_USER || 'doctorjoshi18@gmail.com').trim();
     const smtpConfigured = !!(process.env.SMTP_HOST || process.env.GMAIL_REFRESH_TOKEN || smtpUser);
@@ -93,14 +164,6 @@ router.get('/services-status', async (req, res) => {
         iconType: 'email'
       },
       {
-        id: 'storage',
-        name: 'Document Storage (Plesk Server)',
-        subtitle: `Endpoint: ${process.env.VITE_BACKEND_URL || 'http://localhost:8000'}/uploads`,
-        status: 'Online',
-        ok: true,
-        iconType: 'folder'
-      },
-      {
         id: 'whatsapp',
         name: 'WhatsApp API (QuickMessage)',
         subtitle: 'Template: otp_verification',
@@ -111,9 +174,9 @@ router.get('/services-status', async (req, res) => {
       {
         id: 'media',
         name: 'Media Storage (Cloudinary CDN)',
-        subtitle: `Cloud Name: ${cloudName || 'dml2h9ej4'}`,
-        status: cloudConfigured ? 'Connected' : 'Offline',
-        ok: cloudConfigured,
+        subtitle: cloudinarySubtitle,
+        status: cloudinaryUsage.ok ? 'Connected' : (cloudConfigured ? 'Usage Unavailable' : 'Offline'),
+        ok: cloudConfigured && cloudinaryUsage.ok,
         iconType: 'image'
       },
       {
@@ -128,7 +191,8 @@ router.get('/services-status', async (req, res) => {
 
     return res.json({
       status: 'success',
-      services
+      services,
+      cloudinaryUsage
     });
   } catch (error) {
     console.error('Error fetching services status:', error);
