@@ -1,0 +1,25 @@
+Category,Feature / Update,Details,Status
+Appointment & Booking System,Double-Booking Prevention,"Added conflict checks across both online and in-person (offline) bookings so a doctor's time slot cannot be double-booked during new bookings, rescheduling, or bulk rescheduling.",Completed
+Appointment & Booking System,VIP / Priority Booking,"Added support for reserving specific doctor time slots for VIP/priority patients (via VIP slot count or specific VIP times). Regular patients are blocked from booking these slots directly, while receptionists can see and book them from the calendar.",Completed
+Appointment & Booking System,Online & Offline Booking Modes,"Added support for both online and in-person appointments, including online meeting support for virtual consultations.",Completed
+Appointment & Booking System,Live Booking Control,"Added a system-wide toggle to turn online booking on or off, ensuring both the website and mobile app respect this setting for available slots and rescheduling.",Completed
+Appointment & Booking System,Calendar & Doctor Availability,"Updated the booking calendar logic, added controls to set doctor availability, and improved blocked time-slot handling.",Completed
+Appointment & Booking System,Appointment Status & Missed Appointments,"Updated how appointment statuses are changed and added logic to properly track and handle missed appointments in the receptionist and admin dashboards.",Completed
+Website & Branding Updates,Modern Login & Registration,"Redesigned the login and registration pages with a cleaner, modern layout, and improved the forgot-password and reset-password flows.",Completed
+Website & Branding Updates,Header & Navigation Refresh,"Updated the website header, navigation bar, and login button styling, and added updated Brains branding logos, 24x7 badges, and custom typography.",Completed
+Website & Branding Updates,Page Layout & Spacing,"Adjusted padding and alignment on the doctor and admin appointment pages for a cleaner look.",Completed
+Mobile App Enhancements,Sign-In & Account Management,"Improved the Google Sign-In experience, updated registration, profile, and password-change screens, and added a Privacy Policy screen.",Completed
+Mobile App Enhancements,Booking & Calendar Flow,"Updated the mobile booking flow, doctor selection, doctor details, and appointment screens to match the new calendar, online slot, and VIP/double-booking rules.",Completed
+Mobile App Enhancements,"Navigation, Splash Screen & UI Polish","Added a custom splash screen, consistent back buttons across all screens, updated app animations and icons, refined screen alignments, and updated the Brains app logo.",Completed
+Mobile App Enhancements,Notifications & Records,"Updated the notification panel, documents screen, and online payments screen, and streamlined the app by removing unused sections (such as the old Get Started screen and redundant records section).",Completed
+"Admin, Receptionist & Communication",Careers & Job Applications,"Built a new Careers application system that accepts job applications and automatically sends confirmation emails to applicants and notification emails to HR.",Completed
+"Admin, Receptionist & Communication",Newsletter System,"Added a newsletter subscription system with support for sending attachments.",Completed
+"Admin, Receptionist & Communication",Automated Emails & Reminders,"Added appointment reminder emails and improved email delivery reliability.",Completed
+"Admin, Receptionist & Communication",Receptionist Activity Panel,"Added an activity panel to the receptionist dashboard to help track daily operations.",Completed
+"Admin, Receptionist & Communication",Admin Tools & Stability,"Added an API testing tool in the admin dashboard, fixed login and server crashes, and improved security by removing sensitive environment files from version control.",Completed
+Suggested / Pending Features,Patient-Side VIP / Priority Pass,"Allow eligible or VIP-tagged patients to book VIP slots directly online instead of requiring receptionist booking.",Pending
+Suggested / Pending Features,Automated Missed-Appointment Follow-up,"Automatically send an email/SMS to patients when an appointment is marked as Missed with a quick link to reschedule.",Pending
+Suggested / Pending Features,Calendar Invite (.ics) & Meeting Link in Emails,"Attach standard calendar invites (.ics) with video consultation links to appointment confirmation and reminder emails.",Pending
+Suggested / Pending Features,Careers Admin Dashboard UI,"Add an admin panel view to browse, filter, and manage submitted job applications (currently handled via API and HR emails).",Pending
+Suggested / Pending Features,Newsletter Campaign Builder UI,"Add an admin interface to compose, preview, and send newsletters with attachments to subscribers.",Pending
+Suggested / Pending Features,Availability Change Conflict Warning,"Warn doctors or admins when blocking slots or changing availability affects existing appointments, with a one-click bulk reschedule option.",Pending

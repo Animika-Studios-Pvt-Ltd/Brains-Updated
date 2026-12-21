@@ -1,0 +1,736 @@
+/* --- Footer Section --- */
+.footer {
+  font-family: "Roboto-Regular";
+  margin: 0;
+  padding: 0;
+}
+.footer-top-white {
+  background-color: #ffffff;
+  padding: 40px 0;
+  position: relative;
+}
+.footer-top-white::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, #4cebd1, #1678b4);
+}
+.footer-hospital-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.footer-logo-wrap {
+  width: 25%;
+}
+.footer-logo-wrap a {
+  display: inline-block;
+}
+.footer-logo-wrap .footer-logo {
+  max-width: 100%;
+}
+.footer-address-image {
+  width: 40%;
+}
+.footer-address-image .hospital-img {
+  max-width: 100%;
+  border-radius: 12px;
+}
+.address-text {
+  width: 35%;
+}
+.address-text h2,
+.address-text h3,
+.address-text h5 {
+  color: #1a4f8d;
+  margin: 0 0 5px 0;
+  font-family: "Roboto-Regular";
+  font-size: 20px;
+  font-weight: 700;
+}
+.address-text p {
+  margin: 0;
+  font-family: "Roboto-Regular";
+  color: #1a4f8d;
+  line-height: 1.6;
+}
+.footer-emergency-banner {
+  background: linear-gradient(90deg, #3ecfd2 0%, #1a4f8d 60%);
+  border-radius: 70px;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  margin: 0 auto;
+}
+.banner-book-btn {
+  width: 20%;
+}
+.banner-book-btn .btn-book-appointment {
+  background: #154d98;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-family: "Roboto-Regular";
+  font-size: 18px;
+  display: inline-block;
+}
+.banner-opd-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 20%;
+}
+.opd-discount-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  font-family: "Roboto-Light";
+  font-size: 18px;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.opd-discount-line span {
+  line-height: 1.3;
+}
+.opd-discount-line .opd-off-img {
+  height: 30px;
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.opd-charges-text {
+  font-family: "Roboto-Light";
+  color: #ffffff;
+  margin: 0;
+  padding-bottom: 0;
+  line-height: 1.3;
+  border-bottom: 1px solid #8ff8fb;
+}
+.opd-timing-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 10px;
+}
+.opd-timing-line .timing-icon {
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+}
+.opd-timing-text {
+  font-family: "Roboto-Light";
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+}
+.banner-emergency-info {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+}
+.emergency-title {
+  font-family: "Roboto-Regular";
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+.emergency-details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.emergency-icon {
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+}
+.emergency-contact p {
+  margin: 0;
+  line-height: 1.4;
+  font-family: "Roboto-Regular";
+  font-size: 20px;
+  color: #88fdf7;
+}
+.phone-br {
+  display: none;
+}
+.phone-sep {
+  display: inline;
+}
+
+.footer-middle-gray {
+  background: #e3e8eb;
+  padding: 30px 0;
+}
+.footer-links-grid {
+  display: flex;
+  justify-content: space-between;
+}
+.footer-links-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-links-grid ul li {
+  margin-bottom: 6px;
+}
+.footer-links-grid ul li a {
+  font-family: "Roboto-Regular";
+  color: #333333;
+  text-decoration: none;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+.footer-links-grid ul li a:hover {
+  color: #1a4f8d;
+}
+.barcode p {
+  margin-bottom: 0;
+}
+.footer-social-icons {
+  margin-top: 15px;
+}
+.footer-social-icons a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #ffffff;
+  border-radius: 50%;
+  margin-right: 10px;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+.footer-social-icons a:hover {
+  background: #1a4f8d;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.footer-social-icons i {
+  color: #6a6a6a;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+.footer-social-icons a:hover i {
+  color: #ffffff;
+}
+
+.footer-bottom-dark {
+  background: #d7dfe2;
+  padding: 6px 0;
+}
+.footer-bottom-dark .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-bottom-dark p {
+  margin: 0;
+  font-family: "Roboto-Regular";
+  font-size: 16px;
+  color: #44484a;
+}
+.footer-bottom-dark a {
+  color: #0f4990;
+  text-decoration: underline;
+}
+.footer-bottom-dark a:hover {
+  color: #082d5b;
+}
+
+/* --- Footer Responsive --- */
+@media (max-width: 1440px) {
+  .footer-top-white {
+    padding: 30px 0;
+  }
+  .footer-logo-wrap {
+    width: 25%;
+  }
+  .footer-logo-wrap .footer-logo {
+    max-width: 80%;
+  }
+  .footer-address-image {
+    width: 38%;
+  }
+  .footer-address-image .hospital-img {
+    max-width: 90%;
+  }
+  .address-text {
+    width: 37%;
+    padding-left: 30px;
+  }
+  .address-text h5 {
+    font-size: 19px;
+  }
+  .address-text p {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .footer-emergency-banner {
+    width: 100%;
+    padding: 15px 20px;
+  }
+  .banner-book-btn {
+    width: 22%;
+  }
+  .banner-book-btn .btn-book-appointment {
+    font-size: 16px;
+    padding: 11px 20px;
+    margin-left: 25px;
+  }
+  .banner-opd-info {
+    width: 22%;
+    flex-direction: column;
+  }
+  .opd-discount-line {
+    font-size: 16px;
+  }
+  .opd-discount-line .opd-off-img {
+    height: 34px;
+  }
+  .banner-emergency-info {
+    width: 45%;
+  }
+  .emergency-title {
+    font-size: 19px;
+    margin-bottom: 3px;
+  }
+  .emergency-details {
+    gap: 8px;
+  }
+  .emergency-icon {
+    width: 140px;
+    height: auto;
+  }
+  .emergency-contact p {
+    font-size: 18px;
+  }
+
+  .footer-middle-gray {
+    padding: 25px 0;
+  }
+  .barcode {
+    margin-left: 20px;
+  }
+  .barcode img {
+    max-width: 140px;
+    height: auto;
+  }
+  .barcode p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1366px) {
+  .footer-top-white {
+    padding: 30px 0 20px 0;
+  }
+  .footer-hospital-info {
+    margin-bottom: 20px;
+  }
+  .footer-address-image .hospital-img {
+    max-width: 88%;
+  }
+  .address-text {
+    padding-left: 20px;
+  }
+  .address-text h5 {
+    font-size: 18px;
+  }
+  .address-text p {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .banner-book-btn .btn-book-appointment {
+    font-size: 15px;
+    padding: 11px 20px;
+    margin-left: 15px;
+  }
+  .emergency-title {
+    font-size: 18px;
+    margin-bottom: 3px;
+  }
+  .emergency-contact p {
+    font-size: 17px;
+  }
+  .footer-middle-gray {
+    padding: 20px 0;
+  }
+  .footer-links-grid ul li a {
+    font-size: 17px;
+  }
+  .barcode {
+    margin-left: 15px;
+  }
+  .barcode img {
+    max-width: 120px;
+    height: auto;
+  }
+  .barcode p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .footer-logo-wrap {
+    width: 23%;
+  }
+  .footer-address-image {
+    width: 37%;
+  }
+  .address-text {
+    width: 43%;
+    padding-left: 10px;
+  }
+  .address-text h5 {
+    font-size: 16px;
+  }
+  .address-text p {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .banner-book-btn {
+    width: 23%;
+  }
+  .banner-book-btn .btn-book-appointment {
+    font-size: 14px;
+    padding: 8px 14px;
+    margin-left: 0;
+  }
+  .banner-opd-info {
+    width: 25%;
+  }
+  .opd-discount-line {
+    font-size: 14px;
+  }
+  .opd-discount-line .opd-off-img {
+    height: 30px;
+  }
+  .opd-timing-text {
+    font-size: 13px;
+  }
+  .banner-emergency-info {
+    width: 45%;
+  }
+  .emergency-title {
+    font-size: 17px;
+    margin-bottom: 3px;
+  }
+  .emergency-icon {
+    width: 120px;
+    height: auto;
+  }
+  .emergency-contact p {
+    font-size: 16px;
+  }
+  .footer-middle-gray {
+    padding: 15px 0;
+  }
+  .footer-links-grid ul li a {
+    font-size: 16px;
+  }
+  .barcode {
+    margin-left: 10px;
+  }
+  .barcode img {
+    max-width: 110px;
+    height: auto;
+  }
+  .barcode p {
+    font-size: 15px;
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 991px) {
+  .footer-hospital-info {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .footer-logo-wrap {
+    width: 35%;
+    justify-content: flex-start;
+    order: 1;
+  }
+  .footer-address-image {
+    width: 70%;
+    margin: 10px auto 0 auto;
+    order: 3;
+  }
+  .address-text {
+    width: 60%;
+    justify-content: flex-start;
+    order: 2;
+  }
+  .address-text h5 {
+    font-size: 17px;
+  }
+  .address-text p {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .footer-emergency-banner {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .banner-book-btn {
+    width: 48%;
+    display: flex;
+    justify-content: center;
+  }
+  .banner-book-btn .btn-book-appointment {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+  .banner-opd-info {
+    width: 48%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    margin-left: 0;
+  }
+  .opd-discount-line {
+    font-size: 15px;
+  }
+  .opd-discount-line .opd-off-img {
+    height: 28px;
+    font-size: 15px;
+  }
+  .opd-timing-line .timing-icon {
+    height: 36px;
+  }
+  .opd-timing-text {
+    font-size: 15px;
+  }
+  .banner-emergency-info {
+    width: 100%;
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .emergency-title {
+    font-size: 20px;
+  }
+  .emergency-contact p {
+    font-size: 18px;
+    text-align: left;
+  }
+  .footer-links-grid ul li a {
+    font-size: 16px;
+  }
+  .footer-bottom-dark .container {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-top-white {
+    padding: 20px 0;
+  }
+  .address-text h5 {
+    font-size: 16px;
+  }
+  .address-text p {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .footer-emergency-banner {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .banner-book-btn {
+    width: 100%;
+  }
+  .banner-book-btn .btn-book-appointment {
+    background: linear-gradient(90deg, #104c97, #15b9c5);
+    font-size: 14px;
+    padding: 8px 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  .banner-opd-info {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+  .opd-discount-line {
+    justify-content: center;
+  }
+  .opd-discount-line .opd-off-img {
+    height: 26px;
+  }
+  .opd-charges-text {
+    text-align: center;
+  }
+  .opd-timing-line {
+    margin-left: 0;
+    justify-content: center;
+  }
+  .opd-timing-text {
+    text-align: left;
+  }
+  .banner-emergency-info {
+    width: 100%;
+    margin-top: 0;
+  }
+  .emergency-title {
+    font-size: 16px;
+  }
+  .emergency-contact p {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .phone-br {
+    display: inline;
+  }
+  .phone-sep {
+    display: none;
+  }
+  .footer-middle-gray .footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  .footer-middle-gray .footer-links-grid ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer-middle-gray .footer-links-grid ul li {
+    margin-bottom: 5px;
+    text-align: center;
+  }
+  .footer-middle-gray .barcode {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 10px;
+  }
+  .footer-social-icons {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  .footer-bottom-dark .container {
+    gap: 4px;
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer-bottom-dark p {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 575px) {
+  .footer-hospital-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-hospital-info .footer-logo-wrap,
+  .footer-hospital-info .footer-address-image,
+  .footer-hospital-info .address-text {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+  }
+  .footer-logo-wrap .footer-logo {
+    max-width: 45%;
+  }
+  .footer-address-image .hospital-img {
+    max-width: 70%;
+    height: auto;
+  }
+  .address-text h5 {
+    font-size: 15px;
+  }
+  .address-text p {
+    font-size: 13px;
+  }
+  .footer-emergency-banner {
+    border-radius: 40px;
+  }
+  .banner-book-btn .btn-book-appointment {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .opd-discount-line .opd-off-img {
+    height: 24px;
+  }
+  .emergency-title {
+    font-size: 15px;
+  }
+  .emergency-icon {
+    width: 100px;
+  }
+  .emergency-contact p {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .footer-bottom-dark p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner-book-btn .btn-book-appointment {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  .opd-discount-line .opd-off-img {
+    height: 22px;
+  }
+  .emergency-title {
+    font-size: 14px;
+  }
+  .barcode img {
+    max-width: 120px;
+    width: 100%;
+    height: auto;
+  }
+
+  .footer-bottom-dark p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .address-text h5 {
+    font-size: 14px;
+  }
+  .address-text p {
+    font-size: 12px;
+  }
+  .banner-book-btn .btn-book-appointment {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  .footer-middle-gray .footer-links-grid {
+    grid-template-columns: 1fr;
+  }
+}
