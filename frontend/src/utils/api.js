@@ -253,7 +253,9 @@ export const apiRequest = async (endpoint, options = {}) => {
       if (response.status === 401) {
         console.error('🚫 Token expired or invalid - clearing auth data');
         clearAuth();
-        window.location.href = '/';
+        if (window.location.pathname !== '/') {
+          window.location.href = '/';
+        }
       }
 
       throw new Error(data.message || `Request failed with status ${response.status}`);
