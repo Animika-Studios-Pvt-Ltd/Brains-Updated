@@ -6,18 +6,22 @@ import { createRequire } from "module";
 import { fileURLToPath } from "url";
 
 const require = createRequire(import.meta.url);
-const {
-  isSpaPath,
-  isViteInternal,
-  mimeType,
-  resolveSafeFile,
-} = require("../scripts/site-files.cjs");
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const siteFilesPath = path.resolve(__dirname, "../scripts/site-files.cjs");
 const websiteDir = path.resolve(__dirname, "../website");
 
 function hospitalSitePlugin() {
+  if (!fs.existsSync(siteFilesPath)) {
+    return null;
+  }
+  const {
+    isSpaPath,
+    isViteInternal,
+    mimeType,
+    resolveSafeFile,
+  } = require(siteFilesPath);
+
   return {
     name: "brains-hospital-site",
     configureServer(server) {
